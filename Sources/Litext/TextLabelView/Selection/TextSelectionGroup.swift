@@ -470,6 +470,7 @@ import Foundation
             ) -> UIMenu? {
                 nil
             }
+
         #elseif canImport(AppKit)
             func textSelectionGroup(
                 _: TextSelectionGroup,

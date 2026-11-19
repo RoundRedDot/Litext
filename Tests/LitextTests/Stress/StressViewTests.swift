@@ -140,6 +140,7 @@ import Testing
                 window.isReleasedWhenClosed = false
                 return window
             }
+
         #elseif canImport(UIKit)
             private func makeWindow(size: CGSize = CGSize(width: 800, height: 600)) -> UIWindow {
                 UIWindow(frame: CGRect(origin: .zero, size: size))

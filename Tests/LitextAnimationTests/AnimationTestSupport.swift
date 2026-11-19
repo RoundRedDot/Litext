@@ -184,6 +184,7 @@
         func addToWindow(_ view: PlatformView, _ window: UIWindow) {
             window.addSubview(view)
         }
+
     #elseif canImport(AppKit)
         typealias TestWindow = NSWindow
 

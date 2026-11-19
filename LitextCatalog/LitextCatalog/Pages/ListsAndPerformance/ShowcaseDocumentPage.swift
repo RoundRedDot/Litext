@@ -109,8 +109,8 @@ struct ShowcaseDocumentView: View {
                 }
             #else
                 .popover(isPresented: $showSettings) {
-                    settingsPanel
-                }
+                        settingsPanel
+                    }
             #endif
         }
 

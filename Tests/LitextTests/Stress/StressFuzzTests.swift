@@ -466,7 +466,7 @@ struct StressFuzzTests {
     /// The shrinker keeps only what a failure needs: here, one character with a link.
     @Test func `shrinker finds A minimal input`() throws {
         let seed = try #require((0 ..< 500).map { StressMode.fuzzSeed &+ UInt64($0) }.first { seed in
-            FuzzCase.generate(seed: seed).segments.filter { $0.link != nil }.count >= 2
+            FuzzCase.generate(seed: seed).segments.count(where: { $0.link != nil }) >= 2
         })
         let fuzzCase = FuzzCase.generate(seed: seed)
         let minimal = fuzzCase.shrunk { candidate in

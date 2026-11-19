@@ -56,6 +56,7 @@ import Testing
                 }
                 return result
             }
+
         #elseif canImport(AppKit)
             /// Hosts `Host` in a window, runs `body` with the hosted label, and tears it all down.
             private func hostAndTearDown(

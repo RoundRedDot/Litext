@@ -58,6 +58,7 @@ private final class OpenAttachmentOverride: TextLabel.Attachment {
             func runLayoutPass() {
                 layoutIfNeeded()
             }
+
         #elseif canImport(AppKit)
             override func draw(_ dirtyRect: NSRect) {
                 drawCount += 1
