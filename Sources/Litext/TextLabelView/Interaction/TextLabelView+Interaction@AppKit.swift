@@ -94,6 +94,8 @@ import Foundation
                 return
             }
 
+            if !selectsTextOnMultipleTaps, interactionState.clickCount > 1 { return }
+
             if interactionState.clickCount <= 1 {
                 // A click clears the selection, inside it too, as in the system text views.
                 clearSelection()

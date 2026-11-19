@@ -178,6 +178,10 @@ import QuartzCore
             }
         }
 
+        /// Whether double and triple taps select words and lines. Hosts can disable
+        /// this when they reserve multiple taps for their own gestures.
+        public var selectsTextOnMultipleTaps: Bool = true
+
         /// The color behind selected text; `nil` uses the system's selection color.
         /// On iOS the selection handles use it at full opacity.
         open var selectionBackgroundColor: PlatformColor? {

@@ -133,6 +133,8 @@
                 return
             }
 
+            if !selectsTextOnMultipleTaps, interactionState.clickCount > 1 { return }
+
             if interactionState.clickCount <= 1 {
                 // A pointer click clears the selection, inside it too, as on the Mac; a
                 // drag rebuilds the range from the initial location. A finger tap on the

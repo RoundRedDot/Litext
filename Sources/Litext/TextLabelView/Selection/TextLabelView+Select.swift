@@ -29,6 +29,27 @@ import QuartzCore
             selectWordAtIndex(index)
         }
 
+        /// Selects the word at a point in the label's coordinate space.
+        @discardableResult
+        func selectWord(at point: CGPoint) -> Bool {
+            guard isSelectable, let index = textIndexAtPoint(point) else { return false }
+            selectWordAtIndex(index)
+            guard let range = selectionRange, range.length > 0 else { return false }
+            return true
+        }
+
+        /// Clears the selection, including other members of a selection group.
+        func clearTextSelection() {
+            clearSelection()
+        }
+
+        #if canImport(UIKit) && !os(tvOS)
+            /// Presents the system copy menu for the current selection.
+            func presentSelectionMenu() {
+                showSelectionMenuController()
+            }
+        #endif
+
         /// Selects the paragraph containing the character at `index`, without its
         /// line break, as a triple-click does. Does nothing when the label is not
         /// selectable, the paragraph is empty, or `index` is past the end of the text.
