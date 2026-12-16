@@ -2,7 +2,7 @@ import Foundation
 @testable import Litext
 import Testing
 
-private final class ValueAttachment: TextLabel.Attachment, Hashable {
+private final class ValueAttachment: TextLabel.Attachment {
     nonisolated let value: Int
 
     init(value: Int) {
@@ -11,12 +11,12 @@ private final class ValueAttachment: TextLabel.Attachment, Hashable {
         size = CGSize(width: 20, height: 16)
     }
 
-    nonisolated static func == (lhs: ValueAttachment, rhs: ValueAttachment) -> Bool {
-        lhs.value == rhs.value
+    override nonisolated func isEqual(_ object: Any?) -> Bool {
+        (object as? ValueAttachment)?.value == value
     }
 
-    nonisolated func hash(into hasher: inout Hasher) {
-        hasher.combine(value)
+    override nonisolated var hash: Int {
+        value.hashValue
     }
 }
 
@@ -39,4 +39,18 @@ func `adjacent attachments keep separate regions`(secondValue: Int) {
         #expect(regions.first?.attributes[.litextAttachment] as? ValueAttachment === first)
         #expect(regions.last?.attributes[.litextAttachment] as? ValueAttachment === second)
     }
+}
+
+@MainActor
+@Test func `plain attachment attributes compare by identity through NSObject`() throws {
+    let first = TextLabel.Attachment()
+    let second = TextLabel.Attachment()
+    func text(_ attachment: TextLabel.Attachment) -> NSAttributedString {
+        NSAttributedString(string: "x", attributes: [.litextAttachment: attachment])
+    }
+    let original = text(first)
+    let value = try #require(original.attribute(.litextAttachment, at: 0, effectiveRange: nil))
+    #expect(type(of: value) is NSObject.Type)
+    #expect(original.isEqual(to: text(first)))
+    #expect(!original.isEqual(to: text(second)))
 }
