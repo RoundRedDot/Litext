@@ -403,7 +403,7 @@ extension TextLabel {
             string.enumerateAttribute(
                 .litextAttachment,
                 in: NSRange(location: 0, length: string.length),
-                options: [],
+                options: .longestEffectiveRangeNotRequired,
             ) { value, range, _ in
                 guard let attachment = value as? TextLabel.Attachment else { return }
                 let synced = attachment.syncRunMetrics()
@@ -1601,7 +1601,7 @@ extension TextLabel {
             guard attributedString.length > 0 else { return false }
 
             var found = false
-            attributedString.enumerateAttribute(key, in: fullRange, options: []) { value, _, stop in
+            attributedString.enumerateAttribute(key, in: fullRange, options: .longestEffectiveRangeNotRequired) { value, _, stop in
                 if let value, predicate(value) {
                     found = true
                     stop.pointee = true
@@ -1636,7 +1636,10 @@ extension TextLabel {
                 // A longest effective range is maximal, so every location inside it
                 // has that same range; only a run outside it needs a new lookup.
                 var effectiveRange = NSRange()
-                if let cached = effectiveRanges[attribute.key], cached.contains(stringRange.location) {
+                if attribute.key == .litextAttachment {
+                    // Adjacent attachments can compare equal but own separate views and metrics.
+                    effectiveRange = stringRange
+                } else if let cached = effectiveRanges[attribute.key], cached.contains(stringRange.location) {
                     effectiveRange = cached
                 } else {
                     _ = attributedString.attribute(

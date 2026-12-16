@@ -116,7 +116,7 @@ import QuartzCore
             text.enumerateAttribute(
                 .litextAttachment,
                 in: NSRange(location: 0, length: length),
-                options: [],
+                options: .longestEffectiveRangeNotRequired,
             ) { value, _, _ in
                 if let attachment = value as? TextLabel.Attachment {
                     result.append(attachment)

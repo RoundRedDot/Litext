@@ -115,7 +115,7 @@ import QuartzCore
             mutableResult.enumerateAttribute(
                 .litextAttachment,
                 in: NSRange(location: 0, length: mutableResult.length),
-                options: [],
+                options: .longestEffectiveRangeNotRequired,
             ) { value, range, _ in
                 if let attachment = value as? TextLabel.Attachment {
                     mutableResult.replaceCharacters(
